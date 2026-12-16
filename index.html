@@ -299,8 +299,9 @@ input:focus,select:focus,textarea:focus{outline:none;box-shadow:-4px 4px 0 var(-
           <button class="tab" type="button" data-f="all" aria-pressed="true">الكل</button>
           <button class="tab" type="button" data-f="grad" aria-pressed="false">مشروع التخرج</button>
           <button class="tab" type="button" data-f="course" aria-pressed="false">مشاريع المقررات</button>
+          <button class="tab" type="button" data-f="other" aria-pressed="false">مشاريع أخرى</button>
         </div>
-        <span class="px" id="count">03 / 03</span>
+        <span class="px" id="count">04 / 04</span>
       </div>
 
       <div class="works">
@@ -319,8 +320,22 @@ input:focus,select:focus,textarea:focus{outline:none;box-shadow:-4px 4px 0 var(-
           </div>
         </article>
 
-        <article class="work" data-k="course" style="--c:#bfe5d2">
+        <article class="work wide" data-k="other" style="--c:#b9d4f7">
           <span class="flap">JS / 02</span>
+          <div class="shot"><div class="mock">
+            <header><span>•••</span><span>MUNJID / WEB</span></header>
+            <img src="munjid.jpg" alt="الصفحة الرئيسية لموقع منجد">
+          </div></div>
+          <div class="info">
+            <span class="px">MUNJID / WEBSITE</span>
+            <h3>منجد</h3>
+            <p>موقع لشريك تنظيمي يساند الشركات الناشئة والصغيرة والمتوسطة. يعرّف بالخدمات ومراحل العمل بطابع رحلة بحرية، ويتيح طلب الخدمة واختيار الأوقات المناسبة للاجتماع الأول.</p>
+            <a class="btn go" style="margin:12px 0 0" href="https://jumana-alsharif.github.io/munjjid/" target="_blank" rel="noopener">زيارة الموقع <span aria-hidden="true">↖</span></a>
+          </div>
+        </article>
+
+        <article class="work" data-k="course" style="--c:#bfe5d2">
+          <span class="flap">JS / 03</span>
           <div class="shot"><div class="mock">
             <header><span>•••</span><span>WATT / APP</span></header>
             <svg viewBox="0 0 440 200" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
@@ -346,7 +361,7 @@ input:focus,select:focus,textarea:focus{outline:none;box-shadow:-4px 4px 0 var(-
         </article>
 
         <article class="work" data-k="course" style="--c:#c9a6ff">
-          <span class="flap">JS / 03</span>
+          <span class="flap">JS / 04</span>
           <div class="shot"><div class="mock">
             <header><span>•••</span><span>MULTAQA / WEB</span></header>
             <svg viewBox="0 0 440 200" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
@@ -438,7 +453,7 @@ input:focus,select:focus,textarea:focus{outline:none;box-shadow:-4px 4px 0 var(-
     var f=t.dataset.f,n=0;
     tabs.forEach(function(x){x.setAttribute("aria-pressed",x===t)});
     works.forEach(function(w){var on=f==="all"||w.dataset.k===f;w.hidden=!on;if(on)n++});
-    count.textContent="0"+n+" / 03";
+    count.textContent="0"+n+" / 04";
   })});
   // نموذج الرسالة
   var form=document.getElementById("msgForm"),openBtn=document.getElementById("openForm"),
