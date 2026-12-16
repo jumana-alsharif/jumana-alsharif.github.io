@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>جمانة الشريف</title>
+<meta name="claude:search" content="بورتفوليو شخصي باللغة العربية لمصممة تجربة مستخدم وخريجة تفاعل الإنسان مع الحاسب. صفحة واحدة بطابع ريترو: واجهة على ورق مربعات وردي مع حاسوب قديم مرسوم، ثم قسم داكن فيه التعريف والخبرة والمهارات ومعرض الأعمال والدورات، وبطاقة تواصل تنسخ الرسالة. Arabic RTL retro neo-brutalist personal portfolio in pink and lilac.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;700;800&family=Amiri:wght@700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* الفكرة: ورق مربعات وردي للواجهة والتواصل، حافة ممزقة، ثم قسم داكن بنفسجي؛ بطاقات بحدود داكنة وظل مزاح صلب */
+:root{
+  color-scheme:light;
+  --paper:#f9c9d9;
+  --ink:#2a1826;
+  --cream:#fff5ef;
+  --rose:#ff6fa6;
+  --lilac:#c9a6ff;
+  --blush:#f7cddb;
+  --dim:#3a2434;
+  --rule:rgba(255,245,239,.22);
+  --head:"Alexandria",Tahoma,sans-serif;
+  --title:"Amiri","Alexandria",serif;
+  --pixel:"Silkscreen","Courier New",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--ink);color:var(--cream);font-family:var(--head);font-weight:300;font-size:16px;line-height:1.9;overflow-x:hidden}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:1188px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px;border-radius:6px}
+.px{font-family:var(--pixel);letter-spacing:.04em;direction:ltr;unicode-bidi:isolate}
+.star{display:inline-block;width:.7em;height:.7em;background:currentColor;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);flex:none}
+
+/* ورق المربعات */
+.paper{background-color:var(--paper);color:var(--ink);background-image:linear-gradient(rgba(255,255,255,.42) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.42) 1px,transparent 1px);background-size:28px 28px}
+
+/* التنقل */
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:24px 0;border-bottom:1px solid rgba(42,24,38,.45);flex-wrap:wrap}
+.mark{width:50px;height:50px;border-radius:10px;background:var(--ink);color:var(--cream);display:flex;justify-content:center;align-items:center;font-family:var(--pixel);font-weight:700;font-size:22px;text-decoration:none;box-shadow:-3px 3px 0 var(--lilac);direction:ltr}
+.mark b{color:var(--rose)}
+.nav ul{list-style:none;display:flex;gap:clamp(14px,4vw,40px);margin:0;padding:0;flex-wrap:wrap}
+.nav li a{text-decoration:none;font-weight:400;border-bottom:2px solid transparent;padding-bottom:2px}
+.nav li a:hover{border-color:var(--ink)}
+.btn{font:inherit;font-weight:500;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:14px;padding:10px 22px;border-radius:10px;border:2px solid var(--ink);background:var(--cream);color:var(--ink);box-shadow:-5px 5px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,2px);box-shadow:-3px 3px 0 var(--ink)}
+.btn.dark{background:var(--ink);color:var(--cream);box-shadow:-5px 5px 0 var(--lilac)}
+.btn.dark:hover{box-shadow:-3px 3px 0 var(--lilac)}
+
+/* الواجهة */
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;padding:72px 0 96px}
+.place{display:flex;align-items:center;gap:10px;font-weight:400}
+.hero h1{font-size:clamp(40px,7vw,84px);white-space:nowrap;font-weight:800;line-height:1.3;margin:14px 0 6px;width:fit-content;position:relative;z-index:0}
+.hero h1::before{content:"";position:absolute;z-index:-1;inset:46% -10px 16% -10px;background:var(--lilac);transform:rotate(-1.200deg)}
+.tag{font-size:clamp(18px,2.2vw,23px);font-weight:400;margin-bottom:28px}
+.pc{width:100%;max-width:500px;margin-inline-start:auto;display:block}
+
+/* الحافة الممزقة */
+.tear{height:22px;background:var(--ink);margin-top:-21px;position:relative;clip-path:polygon(0 60%,4% 30%,9% 55%,15% 25%,22% 50%,28% 20%,35% 55%,41% 30%,48% 60%,55% 25%,62% 50%,68% 20%,75% 55%,82% 30%,88% 55%,94% 25%,100% 50%,100% 100%,0 100%)}
+.tear.up{margin:0 0 -1px;transform:scaleY(-1);margin-bottom:-21px;z-index:1}
+
+/* تعريف + خبرة */
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:96px 0 80px;align-items:start}
+.win{background:var(--cream);color:var(--ink);border:2px solid var(--ink);border-radius:16px;box-shadow:-8px 8px 0 var(--lilac);overflow:hidden;margin-top:56px}
+.win header{background:var(--paper);border-bottom:2px solid var(--ink);padding:12px 24px;display:flex;justify-content:space-between;align-items:center}
+.win h2{font-size:26px;font-weight:700;display:flex;align-items:center;gap:10px}
+.win h2 .star{color:var(--lilac)}
+.win .ctl{font-family:var(--pixel);font-size:13px;letter-spacing:.5em;direction:ltr}
+.win .body{padding:26px 28px 24px;font-size:17px;font-weight:400;line-height:2.1}
+.win mark{background:var(--paper);color:inherit;padding:0 4px}
+.win strong{font-weight:700}
+.edu{margin-top:18px;padding-top:16px;border-top:1px dashed rgba(42,24,38,.4);display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;font-size:14px}
+.edu b{font-weight:700}
+.exp h2{font-size:26px;font-weight:700;color:var(--blush);display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.exp h2 .star{color:var(--lilac)}
+.org{color:var(--lilac);font-size:22px;font-weight:700;margin-bottom:10px}
+.role{display:flex;justify-content:space-between;align-items:baseline;gap:4px 16px;flex-wrap:wrap;margin-top:6px}
+.role h3{font-size:17px;font-weight:700;display:flex;align-items:center;gap:12px}
+.dia{width:11px;height:11px;border:2px solid var(--lilac);transform:rotate(45deg);flex:none}
+.dia.on{background:var(--lilac)}
+.when{font-size:14px;color:var(--blush);font-variant-numeric:tabular-nums}
+.exp ul{margin:10px 0 0;padding:0 22px 0 0;list-style:none;font-size:15px}
+.exp li{position:relative;padding-inline-start:18px}
+.exp li::before{content:"";position:absolute;inset-inline-start:0;top:.85em;width:5px;height:5px;border-radius:50%;background:var(--lilac)}
+.group{padding-bottom:26px;margin-bottom:26px;border-bottom:1px dashed var(--rule)}
+
+/* عناوين الأقسام */
+.sec{border-top:1px solid var(--rule);padding:36px 0 80px}
+.sec-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:36px}
+.sec-head h2{font-family:var(--title);font-size:clamp(52px,8vw,84px);line-height:1.5;font-weight:700;display:flex;align-items:center;gap:18px}
+.sec-head h2 .star{color:var(--lilac);font-size:.42em}
+.sec-head .px{color:var(--blush);font-weight:700;font-size:15px}
+
+/* المهارات */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 22px}
+.skill{display:flex;align-items:center;gap:18px;background:var(--dim);border:1px solid rgba(255,245,239,.25);border-radius:14px;padding:18px 20px;transition:border-color .2s,transform .2s}
+.skill:hover{border-color:var(--rose);transform:translateY(-3px)}
+.skill i{flex:none;width:58px;height:58px;border-radius:10px;background:var(--cream);color:var(--ink);box-shadow:-3px 3px 0 var(--lilac);display:grid;place-items:center;font-style:normal;font-family:var(--pixel);font-weight:700;font-size:17px;direction:ltr}
+.skill i.ar{font-family:var(--head);font-weight:800;font-size:24px}
+.skill b{display:block;font-weight:700;font-size:18px;line-height:1.5}
+.skill small{color:var(--blush);font-size:14px}
+
+/* الأعمال */
+.tabs{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--rule);margin-bottom:54px}
+.tabs div{display:flex;gap:clamp(10px,3vw,36px);flex-wrap:wrap}
+.tab{font:inherit;font-weight:400;font-size:17px;color:var(--blush);background:none;border:0;border-bottom:3px solid transparent;padding:8px 6px 14px;cursor:pointer;margin-bottom:-2px}
+.tab[aria-pressed="true"]{color:var(--lilac);font-weight:700;border-color:var(--lilac)}
+.tabs .px{color:var(--blush);font-size:14px;padding-bottom:14px}
+.works{display:grid;grid-template-columns:1fr 1fr;gap:64px 40px}
+.work{position:relative;color:var(--ink);border-radius:18px;background:var(--c);display:flex;flex-direction:column;transition:transform .25s}
+.work:hover{transform:translateY(-6px)}
+.work[hidden]{display:none}
+.work.wide{grid-column:1/-1}
+.work .flap{position:absolute;inset-inline-end:0;bottom:100%;margin-bottom:-2px;background:var(--c);border-radius:18px 18px 0 0;padding:8px 34px 8px 44px;font-family:var(--pixel);font-weight:700;font-size:14px;direction:ltr;clip-path:polygon(0 0,100% 0,100% 100%,22px 100%,0 100%,0 0);}
+.work .flap::after{content:"";position:absolute;right:100%;bottom:0;border:20px solid transparent;border-bottom-color:var(--c);border-right-color:var(--c);border-width:0 0 0 0}
+.shot{padding:22px 28px 0;overflow:hidden;height:250px}
+.wide .shot{height:300px}
+.mock{background:var(--cream);border:2px solid var(--ink);border-bottom:0;border-radius:12px 12px 0 0;height:100%;transform:rotate(-1.200deg);transform-origin:bottom right;overflow:hidden;display:flex;flex-direction:column}
+.mock header{display:flex;justify-content:space-between;align-items:center;padding:6px 14px;border-bottom:2px solid var(--ink);font-family:var(--pixel);font-size:11px;direction:ltr}
+.mock header span:first-child{letter-spacing:.3em;font-weight:700}
+.mock svg{flex:1;width:100%;min-height:0;display:block}
+.mock img{flex:1;min-height:0;width:100%;object-fit:cover;object-position:top;display:block}
+.info .go{margin-inline-start:14px;padding:4px 16px;font-size:14px;vertical-align:middle}
+.info{border-top:2px solid var(--ink);border-radius:14px 14px 18px 18px;background:var(--c);padding:22px 28px 26px;margin-top:-2px;position:relative}
+.info h3{font-size:clamp(24px,3vw,30px);font-weight:800;line-height:1.5}
+.info .px{font-size:13px;font-weight:700;display:block;text-align:right;margin-bottom:8px}
+.info p{font-weight:400;font-size:15px;max-width:62ch}
+.info .when{color:var(--ink);display:inline-block;margin-top:12px;background:var(--cream);border:2px solid var(--ink);border-radius:8px;padding:0 12px;box-shadow:-3px 3px 0 var(--ink);font-weight:500}
+
+/* الدورات */
+.rows{background:var(--cream);color:var(--ink);border-radius:16px;box-shadow:-7px 7px 0 var(--lilac);list-style:none;margin:0;padding:0;overflow:hidden}
+.rows li{display:flex;justify-content:space-between;align-items:center;gap:10px 24px;flex-wrap:wrap;padding:30px clamp(20px,4vw,48px);border-top:1px solid rgba(42,24,38,.3);transition:background .2s}
+.rows li:first-child{border-top:0}
+.rows li:hover{background:var(--paper)}
+.rows .t{display:flex;align-items:baseline;gap:16px}
+.rows .n{font-family:var(--pixel);font-size:12px;opacity:.55}
+.rows b{font-weight:400;font-size:clamp(20px,3vw,30px);line-height:1.6;display:block}
+.rows small{font-size:14px;opacity:.75;display:block}
+.rows .px{font-size:13px;font-weight:700;opacity:.6}
+
+/* التواصل */
+.contact{padding-block:96px 28px}
+.box{background:var(--cream);border:2px solid var(--ink);border-radius:18px;box-shadow:-8px 8px 0 var(--ink);overflow:hidden}
+.box>header{background:var(--lilac);border-bottom:2px solid var(--ink);padding:12px clamp(20px,4vw,48px);display:flex;justify-content:space-between;align-items:center}
+.box>header span{display:flex;align-items:center;gap:12px;font-weight:400}
+.box .mark{width:40px;height:40px;font-size:17px;box-shadow:none}
+.box .in{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center;padding:48px clamp(20px,5vw,60px)}
+.box h2{font-size:clamp(34px,5.6vw,60px);font-weight:800;line-height:1.4;margin-bottom:24px;text-wrap:balance}
+.links{display:flex;gap:12px 28px;flex-wrap:wrap;margin-top:30px;font-weight:400;font-size:18px}
+.links a{text-decoration:none;border-bottom:1.5px solid var(--ink);direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
+.env{width:100%;max-width:280px;margin-inline-start:auto;display:block}
+form{display:none;gap:14px;margin-top:26px;max-width:520px}
+form.open{display:grid}
+label{display:grid;gap:4px;font-size:14px;font-weight:500}
+input,select,textarea{font:inherit;font-weight:400;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:10px;padding:8px 14px;width:100%}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;box-shadow:-4px 4px 0 var(--lilac)}
+.acts{display:flex;gap:16px;flex-wrap:wrap;margin-top:6px}
+.status{font-size:14px;font-weight:500;min-height:1.6em}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:44px 0 34px;font-size:14px;font-weight:400}
+.foot b{font-weight:800}
+.foot a{text-decoration:none}
+
+@media (max-width:860px){
+  .hero,.intro,.box .in{grid-template-columns:1fr}
+  .hero{padding:44px 0 72px}
+  .pc{margin-inline:auto;max-width:360px;order:-1}
+  .skills{grid-template-columns:1fr 1fr}
+  .works{grid-template-columns:1fr}
+  .win{margin-top:0}
+  .intro{padding-top:64px}
+  .env{margin-inline:auto;max-width:200px;order:-1}
+  .nav ul{order:3;width:100%;justify-content:center}
+}
+@media (max-width:520px){
+  .skills{grid-template-columns:1fr}
+  .shot,.wide .shot{height:200px;padding-inline:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+@keyframes blink{50%{opacity:0}}
+.cursor{animation:blink 1s steps(1) infinite}
+</style>
+</head>
+<body>
+
+<div class="paper" id="top">
+  <div class="wrap">
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <a class="mark" href="#top" aria-label="جمانة الشريف، الرئيسية">J<b>S</b></a>
+      <ul>
+        <li><a href="#work">الأعمال</a></li>
+        <li><a href="#courses">الدورات</a></li>
+        <li><a href="#skills">المهارات</a></li>
+        <li><a href="#about">عنّي</a></li>
+      </ul>
+      <a class="btn" href="#contact">تواصل معي <span aria-hidden="true">↙</span></a>
+    </nav>
+
+    <header class="hero">
+      <div>
+        <p class="place"><span class="star"></span>مكة المكرمة، السعودية</p>
+        <h1>جمانة الشريف</h1>
+        <p class="tag">أبحث في احتياجات المستخدم وأصمّم له تجارب رقمية</p>
+        <a class="btn dark" href="#work">استعرض أعمالي <span aria-hidden="true">↓</span></a>
+      </div>
+
+      <svg class="pc" viewBox="0 0 500 420" role="img" aria-label="حاسوب قديم على شاشته: ياهلا ومرحبا">
+        <ellipse cx="250" cy="396" rx="235" ry="14" fill="#2a1826" opacity=".18"/>
+        <path d="M70 330c-40 0-52 22-40 40 8 12 30 12 60 12" fill="none" stroke="#2a1826" stroke-width="4"/>
+        <path d="M410 250c40 10 30 60 20 80-6 12-4 30 12 40" fill="none" stroke="#2a1826" stroke-width="4"/>
+        <path d="M424 392c0-26 8-40 24-40s26 14 26 40z" fill="#fff5ef" stroke="#2a1826" stroke-width="4"/>
+        <rect x="392" y="22" width="40" height="300" rx="14" fill="#d99ab4" stroke="#2a1826" stroke-width="4"/>
+        <rect x="70" y="20" width="350" height="304" rx="18" fill="#fff5ef" stroke="#2a1826" stroke-width="4"/>
+        <rect x="94" y="42" width="302" height="216" rx="22" fill="#d99ab4" stroke="#2a1826" stroke-width="4"/>
+        <clipPath id="scr"><rect x="112" y="60" width="266" height="180" rx="14"/></clipPath>
+        <g clip-path="url(#scr)">
+          <rect x="112" y="60" width="266" height="180" fill="#c9a6ff"/>
+          <rect x="112" y="60" width="266" height="38" fill="#b48cf5"/>
+          <circle cx="262" cy="168" r="44" fill="#ffe3a8"/>
+          <path d="M112 196l70-42 60 36 56-30 80 44v40H112z" fill="#ff6fa6"/>
+          <path d="M112 216l80-28 70 30 116-34v60H112z" fill="#2a1826"/>
+          <g fill="#2a1826"><rect x="158" y="150" width="6" height="52"/><rect x="140" y="140" width="42" height="8"/><rect x="134" y="148" width="12" height="8"/><rect x="176" y="148" width="12" height="8"/><rect x="150" y="132" width="22" height="8"/>
+          <rect x="334" y="166" width="6" height="40"/><rect x="318" y="158" width="38" height="8"/><rect x="312" y="166" width="10" height="8"/><rect x="352" y="166" width="10" height="8"/></g>
+          <text x="245" y="88" text-anchor="middle" font-family="Alexandria,Tahoma,sans-serif" font-weight="800" font-size="24" fill="#2a1826" direction="rtl">ياهلا ومرحبا !</text>
+          <rect class="cursor" x="140" y="84" width="16" height="5" fill="#2a1826"/>
+        </g>
+        <rect x="112" y="60" width="266" height="180" rx="14" fill="none" stroke="#2a1826" stroke-width="4"/>
+        <rect x="100" y="278" width="30" height="30" rx="5" fill="#c9a6ff" stroke="#2a1826" stroke-width="4"/>
+        <path d="M108 293h14M115 286v14" stroke="#2a1826" stroke-width="4"/>
+        <path d="M250 284h130M350 298h24" stroke="#2a1826" stroke-width="4" stroke-linecap="round"/>
+        <rect x="120" y="324" width="250" height="16" fill="#d99ab4" stroke="#2a1826" stroke-width="4"/>
+        <path d="M84 344h300l44 40H40z" fill="#fff5ef" stroke="#2a1826" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M92 354h286M82 364h306M72 374h326M120 346l-22 36M160 346l-14 36M200 346l-8 36M240 346v36M280 346l8 36M320 346l14 36M356 346l22 36" stroke="#2a1826" stroke-width="2"/>
+        <rect x="180" y="368" width="130" height="10" rx="4" fill="#c9a6ff" stroke="#2a1826" stroke-width="3"/>
+        <path d="M40 384h388v12H40z" fill="#fff5ef" stroke="#2a1826" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M36 58l6 18 18 6-18 6-6 18-6-18-18-6 18-6z" fill="#2a1826"/>
+        <path d="M462 150l8 24 24 8-24 8-8 24-8-24-24-8 24-8z" fill="#ff6fa6"/>
+        <path d="M440 130l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#fff5ef"/>
+      </svg>
+    </header>
+  </div>
+</div>
+<div class="tear" aria-hidden="true"></div>
+
+<main>
+  <div class="wrap">
+
+    <section class="intro" id="about">
+      <article class="win">
+        <header><h2><span class="star"></span>تعريـــف عنّي</h2><span class="ctl" aria-hidden="true">– □ ×</span></header>
+        <div class="body">
+          <p>أنا <mark>جمانة الشريف</mark>، خريجة شغوفة في تخصص تفاعل الإنسان مع الحاسب، ولي تجربة عملية في <strong>إدارة المنتجات الرقمية</strong> والتصميم المتمحور حول المستخدم. أستخدم <strong>بحث تجربة المستخدم</strong> وتقييم قابلية الاستخدام والنماذج الأولية لرسم خارطة طريق المنتج وتحويل الأفكار إلى خصائص مؤثرة من الفكرة حتى الإطلاق، وأحرص على التوفيق بين احتياجات المستخدمين وأهداف العمل.</p>
+          <div class="edu"><span><b>بكالوريوس تفاعل الإنسان مع الحاسب</b></span><span>جامعة أم القرى · 2026</span></div>
+        </div>
+      </article>
+
+      <div class="exp">
+        <h2><span class="star"></span>الخبـــرة والعمل</h2>
+        <div class="group">
+          <p class="org">الراجحي</p>
+          <div class="role"><h3><span class="dia on"></span>متدربة خدمة العملاء والخدمات الرقمية</h3><span class="when">فبراير 2026 – مايو 2026</span></div>
+          <ul><li>طوّرت وحسّنت الخدمات الرقمية لقسم خدمة العملاء.</li></ul>
+        </div>
+        <div class="group">
+          <p class="org">الراجحي</p>
+          <div class="role"><h3><span class="dia"></span>متدربة UX/UI</h3><span class="when">مارس 2025 – يونيو 2025</span></div>
+          <ul>
+            <li>ساهمت في تصميم تجربة وواجهات المستخدم لمشاريع المبادرات المجتمعية.</li>
+            <li>حسّنت تجربة المستخدم وسهولة استخدام الواجهات.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="skills">
+      <div class="sec-head"><h2>مهاراتي <span class="star"></span></h2><span class="px">01 / SKILLS</span></div>
+      <div class="skills">
+        <div class="skill"><i>UX</i><div><b>بحث تجربة المستخدم</b><small>مهارة تخصصية</small></div></div>
+        <div class="skill"><i>✓</i><div><b>تقييم قابلية الاستخدام</b><small>مهارة تخصصية</small></div></div>
+        <div class="skill"><i>▦</i><div><b>النماذج الأولية</b><small>مهارة تخصصية</small></div></div>
+        <div class="skill"><i>PM</i><div><b>الإدارة</b><small>مهارة شخصية</small></div></div>
+        <div class="skill"><i>?!</i><div><b>حل المشكلات</b><small>مهارة شخصية</small></div></div>
+        <div class="skill"><i>✦</i><div><b>التفكير الإبداعي</b><small>مهارة شخصية</small></div></div>
+        <div class="skill"><i>…</i><div><b>التواصل</b><small>مهارة شخصية</small></div></div>
+        <div class="skill"><i class="ar">ع</i><div><b>العربية</b><small>لغة</small></div></div>
+        <div class="skill"><i>EN</i><div><b>الإنجليزية</b><small>لغة</small></div></div>
+      </div>
+    </section>
+
+    <section class="sec" id="work">
+      <div class="sec-head"><h2>معرض الأعمال <span class="star"></span></h2><span class="px">02 / WORK</span></div>
+      <div class="tabs">
+        <div role="group" aria-label="تصفية الأعمال">
+          <button class="tab" type="button" data-f="all" aria-pressed="true">الكل</button>
+          <button class="tab" type="button" data-f="grad" aria-pressed="false">مشروع التخرج</button>
+          <button class="tab" type="button" data-f="course" aria-pressed="false">مشاريع المقررات</button>
+        </div>
+        <span class="px" id="count">03 / 03</span>
+      </div>
+
+      <div class="works">
+        <article class="work wide" data-k="grad" style="--c:#f9c9d9">
+          <span class="flap">JS / 01</span>
+          <div class="shot"><div class="mock">
+            <header><span>•••</span><span>SEHATUNA / WEB · WATCH · KIOSK</span></header>
+            <img src="sehatuna.jpg" alt="واجهة تسجيل الدخول في منصة صحتنا على الويب">
+          </div></div>
+          <div class="info">
+            <span class="px">GRADUATION / TEAM LEAD</span>
+            <h3>صحتنا</h3>
+            <p>قدت فريقًا متعدد التخصصات لتقديم منظومة صحية عائلية حائزة على جائزة تعمل على الويب والساعة الذكية والكشك. أدرت دورة حياة المنتج كاملة، من بحث المستخدمين وتحليل تفاعل الإنسان مع الحاسب إلى الإطلاق النهائي والتقييم.</p>
+            <span class="when">سبتمبر 2025 – يونيو 2026</span>
+            <a class="btn go" href="https://majabaliuqu.github.io/sehatuna/landing.html" target="_blank" rel="noopener">عرض واجهات المشروع <span aria-hidden="true">↖</span></a>
+          </div>
+        </article>
+
+        <article class="work" data-k="course" style="--c:#bfe5d2">
+          <span class="flap">JS / 02</span>
+          <div class="shot"><div class="mock">
+            <header><span>•••</span><span>WATT / APP</span></header>
+            <svg viewBox="0 0 440 200" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+              <rect width="440" height="200" fill="#fff5ef"/>
+              <rect x="250" y="20" width="160" height="14" rx="7" fill="#2a1826"/>
+              <g stroke="#2a1826" stroke-width="2.500">
+                <rect x="250" y="52" width="160" height="70" rx="10" fill="#bfe5d2"/>
+                <rect x="250" y="134" width="74" height="60" rx="10" fill="#fff"/>
+                <rect x="336" y="134" width="74" height="60" rx="10" fill="#f9c9d9"/>
+              </g>
+              <path d="M266 104l24-22 22 12 26-26 28 16 30-24" fill="none" stroke="#2a1826" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="130" cy="108" r="70" fill="none" stroke="#e9cdd8" stroke-width="18"/>
+              <path d="M130 38a70 70 0 1 1-66 93" fill="none" stroke="#ff6fa6" stroke-width="18" stroke-linecap="round"/>
+              <path d="M138 70l-30 44h22l-6 34 34-48h-24z" fill="#c9a6ff" stroke="#2a1826" stroke-width="2.500" stroke-linejoin="round"/>
+            </svg>
+          </div></div>
+          <div class="info">
+            <span class="px">PROTOTYPING / METHODS</span>
+            <h3>تطبيق WATT</h3>
+            <p>تصميم نظام يتيح للمستخدمين مراقبة استهلاك الطاقة عبر مجموعة من الأجهزة الذكية.</p>
+            <span class="when">أغسطس 2024 – نوفمبر 2024</span>
+          </div>
+        </article>
+
+        <article class="work" data-k="course" style="--c:#c9a6ff">
+          <span class="flap">JS / 03</span>
+          <div class="shot"><div class="mock">
+            <header><span>•••</span><span>MULTAQA / WEB</span></header>
+            <svg viewBox="0 0 440 200" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+              <rect width="440" height="200" fill="#fff5ef"/>
+              <rect width="440" height="34" fill="#2a1826"/>
+              <rect x="360" y="12" width="60" height="10" rx="5" fill="#ff6fa6"/>
+              <g fill="#fff5ef"><rect x="20" y="13" width="40" height="8" rx="4"/><rect x="72" y="13" width="40" height="8" rx="4"/><rect x="124" y="13" width="40" height="8" rx="4"/></g>
+              <rect x="230" y="54" width="190" height="16" rx="8" fill="#2a1826"/>
+              <rect x="290" y="80" width="130" height="9" rx="4.500" fill="#e9cdd8"/>
+              <g stroke="#2a1826" stroke-width="2.500">
+                <rect x="300" y="108" width="120" height="86" rx="10" fill="#c9a6ff"/>
+                <rect x="160" y="108" width="120" height="86" rx="10" fill="#f9c9d9"/>
+                <rect x="20" y="108" width="120" height="86" rx="10" fill="#fff"/>
+              </g>
+              <path d="M360 126l7 16 17 2-13 11 4 17-15-9-15 9 4-17-13-11 17-2z" fill="#fff5ef" stroke="#2a1826" stroke-width="2.500" stroke-linejoin="round"/>
+              <circle cx="220" cy="148" r="20" fill="#ff6fa6" stroke="#2a1826" stroke-width="2.500"/>
+              <path d="M40 170h80M40 154h56M40 138h70" stroke="#2a1826" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+          </div></div>
+          <div class="info">
+            <span class="px">WEB DEV / FUNDAMENTALS</span>
+            <h3>منصة ملتقى</h3>
+            <p>موقع تعريفي للشركات: منصة مركزية لعرض إنجازات الشركة وتنظيمها، مع تحسين وضوح المحتوى وسهولة التنقل.</p>
+            <span class="when">مارس 2025 – يونيو 2025</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec" id="courses">
+      <div class="sec-head"><h2>دوراتي ومساهماتي <span class="star"></span></h2><span class="px">03 / COURSES</span></div>
+      <ul class="rows">
+        <li><div class="t"><span class="n">01</span><div><b>شهادة Google الاحترافية في تصميم تجربة المستخدم</b><small>Google UX Design Professional Certificate · 154 ساعة</small></div></div><span class="px">CERTIFICATE ↖</span></li>
+        <li><div class="t"><span class="n">02</span><div><b>قائدة فريق في لجنة إدارة المشاريع</b></div></div><span class="px">TEAM LEAD ↖</span></li>
+        <li><div class="t"><span class="n">03</span><div><b>قائدة فريق هندسة البرمجيات وتفاعل الإنسان مع الحاسب</b><small>نادي الحاسب</small></div></div><span class="px">CLUB ↖</span></li>
+      </ul>
+    </section>
+
+  </div>
+</main>
+
+<div class="tear up" aria-hidden="true"></div>
+<div class="paper" id="contact">
+  <div class="wrap contact">
+    <section class="box">
+      <header><span><span class="star"></span>تواصل معي</span><span class="mark" aria-hidden="true">J<b>S</b></span></header>
+      <div class="in">
+        <div>
+          <h2>عندك فرصة أو فكرة؟ يسعدني أسمعها.</h2>
+          <button class="btn dark" type="button" id="openForm" aria-expanded="false" aria-controls="msgForm">اكتب لي رسالة <span aria-hidden="true">+</span></button>
+          <form id="msgForm" novalidate>
+            <label for="fName">اسمك<input id="fName" type="text" autocomplete="name"></label>
+            <label for="fTopic">موضوع التواصل
+              <select id="fTopic"><option>فرصة وظيفية</option><option>مشروع تصميم تجربة مستخدم</option><option>تعاون أو استفسار</option></select>
+            </label>
+            <label for="fMsg">رسالتك<textarea id="fMsg"></textarea></label>
+            <div class="acts">
+              <button class="btn dark" type="submit">نسخ الرسالة</button>
+              <a class="btn" id="mailLink" href="mailto:jmanhalshryf380@gmail.com">فتح البريد</a>
+            </div>
+            <p class="status" id="status" role="status"></p>
+          </form>
+          <div class="links">
+            <a href="mailto:jmanhalshryf380@gmail.com">↗ jmanhalshryf380@gmail.com</a>
+          </div>
+        </div>
+        <svg class="env" viewBox="0 0 280 260" aria-hidden="true">
+          <path d="M34 130l110-80 104 50 22 110-220 44z" fill="#2a1826" transform="translate(-6 8)"/>
+          <path d="M34 130l110-80 104 50 22 110-220 44z" fill="#c9a6ff" stroke="#2a1826" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M64 92l150-32 22 96-160 40z" fill="#fff5ef" stroke="#2a1826" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M94 110l100-22M98 130l64-14" stroke="#2a1826" stroke-width="5" stroke-linecap="round"/>
+          <path d="M34 130l116 44 98-74 22 110-220 44z" fill="#d9bfff" stroke="#2a1826" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M50 254l100-80 120 36" fill="#ff6fa6" stroke="#2a1826" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M236 10l8 24 24 8-24 8-8 24-8-24-24-8 24-8z" fill="#2a1826"/>
+          <path d="M22 66l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" fill="#2a1826"/>
+        </svg>
+      </div>
+    </section>
+    <footer class="foot"><span>© 2026 <b>جمانة الشريف</b></span><a href="#top">العودة للأعلى ↑</a></footer>
+  </div>
+</div>
+
+<script>
+(function(){
+  var EMAIL="jmanhalshryf380@gmail.com";
+  // تصفية الأعمال
+  var tabs=document.querySelectorAll(".tab"),works=document.querySelectorAll(".work"),count=document.getElementById("count");
+  tabs.forEach(function(t){t.addEventListener("click",function(){
+    var f=t.dataset.f,n=0;
+    tabs.forEach(function(x){x.setAttribute("aria-pressed",x===t)});
+    works.forEach(function(w){var on=f==="all"||w.dataset.k===f;w.hidden=!on;if(on)n++});
+    count.textContent="0"+n+" / 03";
+  })});
+  // نموذج الرسالة
+  var form=document.getElementById("msgForm"),openBtn=document.getElementById("openForm"),
+      status=document.getElementById("status"),link=document.getElementById("mailLink");
+  openBtn.addEventListener("click",function(){
+    var o=form.classList.toggle("open");
+    openBtn.setAttribute("aria-expanded",o);
+    openBtn.lastElementChild.textContent=o?"–":"+";
+    if(o)document.getElementById("fName").focus();
+  });
+  function data(){
+    var n=document.getElementById("fName").value.trim(),t=document.getElementById("fTopic").value,m=document.getElementById("fMsg").value.trim();
+    return {n:n,t:t,m:m,text:"الموضوع: "+t+"\nمن: "+n+"\n\n"+m};
+  }
+  form.addEventListener("input",function(){
+    var d=data();
+    link.href="mailto:"+EMAIL+"?subject="+encodeURIComponent(d.t)+"&body="+encodeURIComponent(d.m+(d.n?"\n\n"+d.n:""));
+  });
+  function manual(){status.textContent="تعذّر النسخ تلقائيًا. انسخ البريد يدويًا: "+EMAIL}
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var d=data();
+    if(!d.n||!d.m){status.textContent="اكتب اسمك ورسالتك أولًا.";return}
+    var ok=function(){status.textContent="تم نسخ الرسالة. الصقها في بريدك وأرسلها إلى "+EMAIL};
+    try{navigator.clipboard.writeText(d.text).then(ok,manual)}catch(err){manual()}
+  });
+})();
+</script>
+</body>
+</html>
