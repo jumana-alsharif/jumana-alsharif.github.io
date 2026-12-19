@@ -252,6 +252,19 @@ html{-webkit-text-size-adjust:100%}
   input,select,textarea{font-size:16px}
   .foot{padding:30px 0 24px}
 }
+
+/* ===== خدمة التدقيق ===== */
+.svc{grid-column:1/-1;background:var(--cream);color:var(--ink);border:2px solid var(--ink);border-radius:16px;box-shadow:-7px 7px 0 var(--rose);padding:30px 34px;display:grid;grid-template-columns:1fr 1.1fr;gap:24px 44px;align-items:center}
+.svc[hidden]{display:none}
+.svc .px{font-size:13px;font-weight:700;display:block;text-align:right;opacity:.6}
+.svc h3{font-size:clamp(24px,3.4vw,34px);font-weight:800;line-height:1.5;margin:4px 0 8px}
+.svc p{font-weight:400;margin-bottom:20px}
+.svc ol{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:14px}
+.svc li{counter-increment:s;position:relative;padding-inline-start:52px;font-weight:400;font-size:15px}
+.svc li::before{content:"0" counter(s);position:absolute;inset-inline-start:0;top:2px;width:38px;height:38px;border-radius:8px;background:var(--paper);border:2px solid var(--ink);display:grid;place-items:center;font-family:var(--pixel);font-weight:700;font-size:13px}
+.svc li b{display:block;font-weight:700;font-size:16px}
+@media (max-width:860px){.svc{grid-template-columns:1fr}}
+@media (max-width:520px){.svc{padding:20px 18px;box-shadow:-5px 5px 0 var(--rose)}.svc .btn{width:100%;justify-content:center;padding:13px 20px}.svc li{font-size:14px}}
 </style>
 </head>
 <body>
@@ -372,9 +385,10 @@ html{-webkit-text-size-adjust:100%}
           <button class="tab" type="button" data-f="all" aria-pressed="true">الكل</button>
           <button class="tab" type="button" data-f="grad" aria-pressed="false">مشروع التخرج</button>
           <button class="tab" type="button" data-f="course" aria-pressed="false">مشاريع المقررات</button>
+          <button class="tab" type="button" data-f="audit" aria-pressed="false">تدقيق UX</button>
           <button class="tab" type="button" data-f="other" aria-pressed="false">مشاريع أخرى</button>
         </div>
-        <span class="px" id="count">05 / 05</span>
+        <span class="px" id="count">07 / 07</span>
       </div>
 
       <div class="works">
@@ -421,8 +435,48 @@ html{-webkit-text-size-adjust:100%}
           </div>
         </article>
 
-        <article class="work" data-k="course" style="--c:#bfe5d2">
+        <div class="svc" id="ux-audit">
+          <div>
+            <span class="px">SERVICE / UX AUDIT</span>
+            <h3>خدمة تدقيق تجربة المستخدم</h3>
+            <p>أفحص تطبيقك أو موقعك شاشةً شاشة بعين المستخدم، وأحدّد ما يربكه أو يعطّله، ثم أسلّمك تقريرًا مصوّرًا فيه نقاط القوة والفجوات وتحسينات مقترحة قابلة للتنفيذ.</p>
+            <a class="btn dark" href="#contact">اطلب تدقيقًا لمنتجك <span aria-hidden="true">↙</span></a>
+          </div>
+          <ol>
+            <li><b>تقييم الواجهات وفق مبادئ الاستخدام</b>فحص كل شاشة وفق قواعد Nielsen: وضوح التنقل، الاتساق البصري، وتوافق الواجهة مع توقعات المستخدم.</li>
+            <li><b>اختبار سهولة الوصول</b>محاكاة تجربة ضعاف النظر والمصابين بعمى الألوان، وقياس تباين الألوان.</li>
+            <li><b>تقرير بالتحسينات المقترحة</b>لكل شاشة: نقاط القوة، الفجوات، واقتراحات تحسين محددة.</li>
+          </ol>
+        </div>
+
+        <article class="work" data-k="audit" style="--c:#f3dcc0">
           <span class="flap">JS / 04</span>
+          <div class="shot"><div class="mock">
+            <header><span>•••</span><span>NUSUK / UX AUDIT</span></header>
+            <img src="audit-nusuk.jpg" alt="غلاف تقرير تدقيق تجربة المستخدم لتطبيق نسك">
+          </div></div>
+          <div class="info">
+            <span class="px">BURHAN / UX AUDIT</span>
+            <h3>تدقيق تطبيق نسك</h3>
+            <p>تدقيق لتجربة المستخدم في تطبيق نسك، المنصة الرقمية الرسمية لوزارة الحج والعمرة، ضمن خدمات مركز التميز للدراسات والأبحاث في جمعية البرهان. شمل الصفحة الرئيسية والمصحف والقبلة ورحلتي ومجتمع نسك، مع اختبار سهولة الوصول.</p>
+          </div>
+        </article>
+
+        <article class="work" data-k="audit" style="--c:#bfe0d6">
+          <span class="flap">JS / 05</span>
+          <div class="shot"><div class="mock">
+            <header><span>•••</span><span>MINHAJ / UX AUDIT</span></header>
+            <img src="audit-minhaj.jpg" alt="غلاف تقرير تدقيق تجربة المستخدم لتطبيق منهاج">
+          </div></div>
+          <div class="info">
+            <span class="px">BURHAN / UX AUDIT</span>
+            <h3>تدقيق تطبيق منهاج</h3>
+            <p>تدقيق لتجربة المستخدم في تطبيق منهاج الديني، ضمن خدمات مركز التميز للدراسات والأبحاث في جمعية البرهان. شمل الصفحة الرئيسية والمصحف والمجتمعات والتعليم التفاعلي والإشعارات، مع اختبار سهولة الوصول.</p>
+          </div>
+        </article>
+
+        <article class="work" data-k="course" style="--c:#bfe5d2">
+          <span class="flap">JS / 06</span>
           <div class="shot"><div class="mock">
             <header><span>•••</span><span>WATT / APP</span></header>
             <svg viewBox="0 0 440 200" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
@@ -448,7 +502,7 @@ html{-webkit-text-size-adjust:100%}
         </article>
 
         <article class="work" data-k="course" style="--c:#c9a6ff">
-          <span class="flap">JS / 05</span>
+          <span class="flap">JS / 07</span>
           <div class="shot"><div class="mock">
             <header><span>•••</span><span>MULTAQA / WEB</span></header>
             <svg viewBox="0 0 440 200" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
@@ -502,7 +556,7 @@ html{-webkit-text-size-adjust:100%}
           <form id="msgForm" novalidate>
             <label for="fName">اسمك<input id="fName" type="text" autocomplete="name"></label>
             <label for="fTopic">موضوع التواصل
-              <select id="fTopic"><option>فرصة وظيفية</option><option>مشروع تصميم تجربة مستخدم</option><option>تعاون أو استفسار</option></select>
+              <select id="fTopic"><option>فرصة وظيفية</option><option>مشروع تصميم تجربة مستخدم</option><option>تدقيق تجربة المستخدم</option><option>تعاون أو استفسار</option></select>
             </label>
             <label for="fMsg">رسالتك<textarea id="fMsg"></textarea></label>
             <div class="acts">
@@ -540,7 +594,8 @@ html{-webkit-text-size-adjust:100%}
     var f=t.dataset.f,n=0;
     tabs.forEach(function(x){x.setAttribute("aria-pressed",x===t)});
     works.forEach(function(w){var on=f==="all"||w.dataset.k===f;w.hidden=!on;if(on)n++});
-    count.textContent="0"+n+" / 05";
+    document.querySelectorAll(".svc").forEach(function(x){x.hidden=!(f==="all"||f==="audit")});
+    count.textContent="0"+n+" / 07";
   })});
   // نموذج الرسالة
   var form=document.getElementById("msgForm"),openBtn=document.getElementById("openForm"),
