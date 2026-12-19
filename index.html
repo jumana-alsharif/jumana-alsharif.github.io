@@ -184,6 +184,74 @@ input:focus,select:focus,textarea:focus{outline:none;box-shadow:-4px 4px 0 var(-
 }
 @keyframes blink{50%{opacity:0}}
 .cursor{animation:blink 1s steps(1) infinite}
+
+/* ===== تحسينات الجوال ===== */
+html{-webkit-text-size-adjust:100%}
+.info .when,.info .go{margin:12px 0 0 10px!important;vertical-align:middle}
+@media (max-width:860px){
+  .pc{order:0;max-width:300px}
+  .hero{gap:28px;padding:36px 0 64px}
+  .intro{gap:40px;padding:56px 0 48px}
+  .sec{padding:28px 0 56px}
+  .sec-head{margin-bottom:24px}
+  .contact{padding-block:64px 20px}
+}
+@media (max-width:520px){
+  body{font-size:15px}
+  .wrap{padding:0 16px}
+  .nav{padding:16px 0;gap:10px}
+  .nav ul{gap:6px;justify-content:space-between}
+  .nav li a{display:block;padding:8px 10px}
+  .mark{width:44px;height:44px;font-size:19px}
+  .nav .btn{padding:8px 16px}
+  .hero h1{font-size:clamp(38px,12.500vw,56px)}
+  .hero h1::before{inset-inline:-6px}
+  .hero .btn{width:100%;justify-content:center;padding:14px 22px}
+  .win{box-shadow:-5px 5px 0 var(--lilac)}
+  .win header{padding:10px 18px}
+  .win h2,.exp h2{font-size:22px}
+  .win .body{padding:18px 18px 16px;font-size:15px;line-height:2}
+  .org{font-size:19px}
+  .role h3{font-size:16px}
+  .exp ul{padding-inline-start:6px}
+  .sec-head h2{font-size:44px;gap:12px}
+  .sec-head .px{font-size:12px}
+  .skills{grid-template-columns:1fr 1fr;gap:10px}
+  .skill{flex-direction:column;align-items:flex-start;gap:12px;padding:14px}
+  .skill i{width:44px;height:44px;font-size:14px}
+  .skill i.ar{font-size:20px}
+  .skill b{font-size:15px}
+  .skill small{font-size:12px}
+  .tabs{margin-bottom:46px}
+  .tabs div{flex-wrap:nowrap;gap:2px;justify-content:space-between;overflow-x:auto;width:100%;scrollbar-width:none}
+  .tabs div::-webkit-scrollbar{display:none}
+  .tab{font-size:13px;white-space:nowrap;padding:10px 4px 12px}
+  .skill:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row;align-items:center}
+  .tabs .px{display:none}
+  .works{gap:52px}
+  .work .flap{padding:6px 24px;font-size:12px}
+  .shot,.wide .shot{height:190px;padding:14px 14px 0}
+  .mock header{font-size:9px;padding:5px 10px}
+  .info{padding:16px 18px 20px}
+  .info .px{font-size:11px}
+  .info h3{font-size:23px}
+  .info p{font-size:14px}
+  .info .go{padding:8px 16px}
+  .rows{box-shadow:-5px 5px 0 var(--lilac)}
+  .rows li{padding:20px 18px}
+  .rows .t{gap:10px}
+  .rows b{font-size:18px}
+  .rows small{font-size:12px}
+  .rows .px{font-size:11px;padding-inline-start:26px}
+  .box{box-shadow:-5px 5px 0 var(--ink)}
+  .box .in{padding:28px 18px;gap:12px}
+  .box h2{font-size:30px;margin-bottom:18px}
+  .box .btn{width:100%;justify-content:center;padding:13px 20px}
+  .env{max-width:150px}
+  .links{font-size:15px;margin-top:22px}
+  input,select,textarea{font-size:16px}
+  .foot{padding:30px 0 24px}
+}
 </style>
 </head>
 <body>
